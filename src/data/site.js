@@ -2,8 +2,8 @@
 export const site = {
   name: "NGORN SIVGECH",
   email: "sivgechngorn@gmail.com",
-  github: "https://github.com/Slipzdevs",
-  githubRepos: "https://github.com/Slipzdevs?tab=repositories",
+  github: "https://github.com/anthrowareen",
+  githubRepos: "https://github.com/anthrowareen?tab=repositories",
   telegram: "https://t.me/NGORN_SIVGECH",
   location: "Phnom Penh, Cambodia",
   cv: "/NGORN SIVGECH-CV.pdf",
