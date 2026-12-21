@@ -20,7 +20,7 @@ export const projects = [
     category: "Web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
     image: "projects/kei.png",
-    github: "https://github.com/Slipzdevs/KEI-Computer-Store",
+    github: "https://github.com/anthrowareen/KEI-Computer-Store",
     demo: "https://kei-computer-store.vercel.app/",
     featured: true,
     problem:
@@ -47,7 +47,7 @@ export const projects = [
     category: "Web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js"],
     image: "projects/selfiebooth.png",
-    github: "https://github.com/Slipzdevs/Selfie-Booth",
+    github: "https://github.com/anthrowareen/Selfie-Booth",
     demo: "https://selfie-booth-delta.vercel.app/",
     featured: false,
     problem:
@@ -88,8 +88,8 @@ export const projects = [
       "Lucide React",
     ],
     image: "projects/portfolio.png",
-    github: "https://github.com/Slipzdevs/NGORN-SIVGECH-PORTFOLIO",
-    demo: "https://ngorn-sivgech-portfolio.netlify.app",
+    github: "https://github.com/anthrowareen/NGORN-SIVGECH-PORTFOLIO",
+    demo: "https://ngorn-sivgech-portfolio.vercel.app/",
     featured: false,
     problem:
       "I needed a professional online platform to showcase my technical skills, projects, and development progress when applying for internship opportunities.",
