@@ -20,7 +20,7 @@ export const projects = [
     category: "Web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
     image: "projects/kei.png",
-    github: "https://github.com/anthrowareen/KEI-Computer-Store",
+    github: "https://github.com/anthrowareen?tab=repositories",
     demo: "https://kei-computer-store.vercel.app/",
     featured: true,
     problem:
@@ -47,7 +47,7 @@ export const projects = [
     category: "Web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js"],
     image: "projects/selfiebooth.png",
-    github: "https://github.com/anthrowareen/Selfie-Booth",
+    github: "https://github.com/anthrowareen?tab=repositories",
     demo: "https://selfie-booth-delta.vercel.app/",
     featured: false,
     problem:
@@ -88,7 +88,7 @@ export const projects = [
       "Lucide React",
     ],
     image: "projects/portfolio.png",
-    github: "https://github.com/anthrowareen/NGORN-SIVGECH-PORTFOLIO",
+    github: "https://github.com/anthrowareen?tab=repositories",
     demo: "https://ngorn-sivgech-portfolio.vercel.app/",
     featured: false,
     problem:
