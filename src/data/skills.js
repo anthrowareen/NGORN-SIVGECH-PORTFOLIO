@@ -5,7 +5,6 @@ export const skills = [
       { name: "C#", status: "Academic Experience" },
       { name: "Java", status: "Academic Experience" },
       { name: "C++", status: "Academic Experience" },
-      { name: "Python", status: "Academic Experience" },
       { name: "JavaScript", status: "Academic Experience" },
     ],
   },
