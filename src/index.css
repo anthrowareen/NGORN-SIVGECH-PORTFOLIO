@@ -223,20 +223,37 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-sans);transitio
 .site-bg-root {
   --bg-mx: 62vw;
   --bg-my: 24vh;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .site-aurora-1 {
-  background: radial-gradient(circle, var(--aurora-1), transparent 70%);
+  background: radial-gradient(
+    circle,
+    var(--aurora-1) 0%,
+    color-mix(in srgb, var(--aurora-1) 45%, transparent) 38%,
+    transparent 70%
+  );
   animation: aurora-drift-1 14s ease-in-out infinite;
 }
 
 .site-aurora-2 {
-  background: radial-gradient(circle, var(--aurora-2), transparent 70%);
+  background: radial-gradient(
+    circle,
+    var(--aurora-2) 0%,
+    color-mix(in srgb, var(--aurora-2) 45%, transparent) 38%,
+    transparent 70%
+  );
   animation: aurora-drift-2 18s ease-in-out infinite;
 }
 
 .site-aurora-3 {
-  background: radial-gradient(circle, var(--aurora-3), transparent 70%);
+  background: radial-gradient(
+    circle,
+    var(--aurora-3) 0%,
+    color-mix(in srgb, var(--aurora-3) 45%, transparent) 38%,
+    transparent 70%
+  );
   animation: aurora-drift-3 21s ease-in-out infinite;
 }
 
@@ -296,6 +313,43 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-sans);transitio
 .hero-stream-path {
   stroke-dasharray: 190 1210;
   animation: hero-stream-flow linear infinite;
+}
+
+/* Mobile & touch optimization: avoid continuous GPU/main-thread repaints during scroll */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .site-aurora-1,
+  .site-aurora-2,
+  .site-aurora-3 {
+    animation: none;
+  }
+
+  .site-grid-highlight,
+  .site-cursor-glow,
+  .bg-beam-x,
+  .bg-beam-y,
+  .bg-meteor,
+  .project-sheen,
+  .project-spotlight {
+    display: none;
+  }
+
+  .project-border-beam {
+    animation: none;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--p-accent) 65%, transparent),
+      transparent 45%,
+      color-mix(in srgb, var(--p-accent-2) 55%, transparent)
+    );
+    opacity: 0.7;
+  }
+
+  .hero-stream-path {
+    animation: none;
+    stroke-dasharray: none;
+    filter: none;
+    opacity: 0.25;
+  }
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.project-card:hover{transform:none}.project-sheen,.bg-beam-x,.bg-beam-y,.bg-meteor,.hero-stream-path{display:none}}

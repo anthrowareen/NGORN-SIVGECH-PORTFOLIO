@@ -41,7 +41,7 @@ export default function ProjectFilter({ filters, counts, value, onChange }) {
       ref={containerRef}
       role="group"
       aria-label="Filter projects"
-      className="relative inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-line bg-surface/80 p-1.5 backdrop-blur-sm"
+      className="relative inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-line bg-surface/95 p-1.5 md:bg-surface/80 md:backdrop-blur-sm"
     >
       {pill.ready && (
         <span

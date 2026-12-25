@@ -12,7 +12,7 @@ export default function Skills() {
   return (
     <Section id="skills" index="02" label="SKILLS" title="Technical stack">
       {/* Compact legend so reviewers can scan experience levels immediately */}
-      <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-surface/80 px-4 py-3 backdrop-blur-md">
+      <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-surface/95 px-4 py-3 md:bg-surface/80 md:backdrop-blur-md">
         <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
           Level:
         </span>
@@ -34,7 +34,7 @@ export default function Skills() {
         {skills.map((group, i) => (
           <div
             key={group.category}
-            className="rounded-2xl border border-line bg-surface/80 p-4 backdrop-blur-md sm:p-5"
+            className="rounded-2xl border border-line bg-surface/95 p-4 sm:p-5 md:bg-surface/80 md:backdrop-blur-md"
           >
             <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-line/70 pb-3">
               <h3 className="font-mono text-sm font-medium text-fg">

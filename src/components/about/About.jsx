@@ -8,7 +8,7 @@ export default function About() {
   return (
     <Section id="about" index="01" label="ABOUT" title={profile.statement}>
       <div className="space-y-6">
-        <div className="grid gap-6 rounded-2xl border border-line bg-surface/80 p-6 backdrop-blur-md sm:grid-cols-[auto_1fr] sm:items-start sm:p-7">
+        <div className="grid gap-6 rounded-2xl border border-line bg-surface/95 p-6 sm:grid-cols-[auto_1fr] sm:items-start sm:p-7 md:bg-surface/80 md:backdrop-blur-md">
           {imgOk ? (
             <img
               src="/profile.JPG"
@@ -41,7 +41,7 @@ export default function About() {
           {profile.aboutHighlights.map((item) => (
             <div
               key={item.label}
-              className="min-w-0 rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-md"
+              className="min-w-0 rounded-xl border border-line bg-surface/95 p-5 md:bg-surface/80 md:backdrop-blur-md"
             >
               <dt className="font-mono text-[11px] uppercase tracking-wider text-accent">
                 {item.label}

@@ -58,10 +58,10 @@ export default function SiteBackground() {
       aria-hidden="true"
       className="site-bg-root pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Drifting vibrant aurora clouds */}
-      <div className="site-aurora-1 absolute -left-32 -top-32 h-[34rem] w-[34rem] rounded-full blur-3xl" />
-      <div className="site-aurora-2 absolute right-[-8rem] top-[12%] h-[36rem] w-[36rem] rounded-full blur-3xl" />
-      <div className="site-aurora-3 absolute -bottom-40 left-[28%] h-[34rem] w-[34rem] rounded-full blur-3xl" />
+      {/* Drifting vibrant aurora clouds (soft radial gradients without GPU-heavy blur-3xl) */}
+      <div className="site-aurora-1 absolute -left-32 -top-32 h-[38rem] w-[38rem] rounded-full" />
+      <div className="site-aurora-2 absolute right-[-8rem] top-[12%] h-[40rem] w-[40rem] rounded-full" />
+      <div className="site-aurora-3 absolute -bottom-40 left-[28%] h-[38rem] w-[38rem] rounded-full" />
 
       {/* Architectural 64px grid */}
       <div className="site-grid absolute inset-0" />

@@ -33,6 +33,7 @@ export default function ProjectCard({
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
