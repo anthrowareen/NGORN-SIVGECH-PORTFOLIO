@@ -31,7 +31,7 @@ export default function Navbar({ dark, toggleTheme }) {
     <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${scrolled || open ? "border-line bg-bg/80 backdrop-blur-md" : "border-transparent"}`}>
       <nav aria-label="Primary" className={`mx-auto flex max-w-6xl items-center justify-between px-5 max-[320px]:px-3 transition-all duration-300 md:px-8 ${scrolled ? "h-14" : "h-16"}`}>
         <a href="#top" className="whitespace-nowrap font-mono text-lg font-bold tracking-tight max-[320px]:text-sm">NGORN SIVGECH<span className="text-accent">.</span></a>
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {site.nav.map((n) => (
             <li key={n.id}>
               <a href={`#${n.id}`} aria-current={active === n.id ? "true" : undefined}
@@ -47,14 +47,14 @@ export default function Navbar({ dark, toggleTheme }) {
           <button onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className={iconBtn}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a href={site.cv} download className="btn btn-primary ml-2 !hidden !min-h-9 md:!inline-flex"><Download size={15} />CV</a>
+          <a href={site.cv} download className="btn btn-primary ml-2 !hidden !min-h-9 lg:!inline-flex"><Download size={15} />CV</a>
           <button ref={menuBtn} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"} className={`${iconBtn} md:hidden`}>
+            aria-label={open ? "Close menu" : "Open menu"} className={`${iconBtn} lg:hidden`}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
-      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-bg md:hidden">
+      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-bg lg:hidden">
         <ul className="mx-auto max-w-6xl px-5 py-3">
           {site.nav.map((n) => (
             <li key={n.id}><a href={`#${n.id}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between text-lg">{n.label}<ArrowUpRight size={16} className="text-muted" /></a></li>

@@ -9,13 +9,37 @@ import { projects } from "../../data/projects";
 import { site } from "../../data/site";
 
 const NAMED = ["Web", "Frontend", "Backend", "Database"];
-const FILTERS = ["All", ...NAMED, "C#", "JavaScript", "Other"];
+const FILTERS = ["All", ...NAMED, "TypeScript", "JavaScript", "C#", "Other"];
 const matches = (p, f) =>
   f === "All" ||
   p.category === f ||
   p.technologies.includes(f) ||
   (f === "Other" && !NAMED.includes(p.category));
 const STEPS = ["Plan", "Build", "Test", "Ship"];
+
+function getBentoSpan(total, index) {
+  if (total === 1) return { spanClass: "md:col-span-12", wide: true };
+  if (total === 2) return { spanClass: "md:col-span-6", wide: false };
+
+  // For any odd count (3, 5, 7, ...), lead with a full-width spotlight card
+  // so every following row forms a complete 12-column bento pair with no orphans.
+  const isOdd = total % 2 === 1;
+  if (isOdd && index === 0) {
+    return { spanClass: "md:col-span-12", wide: true };
+  }
+
+  const pairIndex = isOdd ? index - 1 : index;
+  const row = Math.floor(pairIndex / 2);
+  const posInRow = pairIndex % 2;
+  const isWideSlot = row % 2 === 0 ? posInRow === 0 : posInRow === 1;
+
+  return {
+    spanClass: isWideSlot
+      ? "md:col-span-6 lg:col-span-7"
+      : "md:col-span-6 lg:col-span-5",
+    wide: isWideSlot,
+  };
+}
 
 function EmptyState() {
   return (
@@ -66,10 +90,17 @@ function EmptyState() {
 export default function Projects() {
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState(null);
-  const available = useMemo(
-    () => FILTERS.filter((f) => projects.some((p) => matches(p, f))),
-    [],
-  );
+
+  const { available, counts } = useMemo(() => {
+    const c = {};
+    const avail = FILTERS.filter((f) => {
+      const n = projects.filter((p) => matches(p, f)).length;
+      c[f] = n;
+      return n > 0;
+    });
+    return { available: avail, counts: c };
+  }, []);
+
   const visible = projects.filter((p) => matches(p, filter));
   const sorted = [
     ...visible.filter((p) => p.featured),
@@ -88,21 +119,35 @@ export default function Projects() {
         <EmptyState />
       ) : (
         <>
-          <ProjectFilter
-            filters={available}
-            value={filter}
-            onChange={setFilter}
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {sorted.map((p, i) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                number={i + 1}
-                featured={p.featured && i === 0}
-                onOpen={setSelected}
-              />
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <ProjectFilter
+              filters={available}
+              counts={counts}
+              value={filter}
+              onChange={setFilter}
+            />
+            <p className="font-mono text-xs text-muted">
+              Showing {sorted.length} of {projects.length} projects
+            </p>
+          </div>
+          <div
+            key={filter}
+            className="mt-8 grid gap-6 md:grid-cols-12"
+          >
+            {sorted.map((p, i) => {
+              const { spanClass, wide } = getBentoSpan(sorted.length, i);
+              return (
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  number={i + 1}
+                  index={i}
+                  spanClass={spanClass}
+                  wide={wide}
+                  onOpen={setSelected}
+                />
+              );
+            })}
           </div>
         </>
       )}

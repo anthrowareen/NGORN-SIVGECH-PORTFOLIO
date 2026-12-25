@@ -10,30 +10,40 @@ export default function LearningRoadmap() {
       title="Currently learning"
       wide
     >
-      <ol className="relative grid gap-8 md:grid-cols-3 md:gap-x-6 md:gap-y-12 lg:grid-cols-6 lg:gap-x-4">
-        {/* Mobile vertical connector line */}
-        <span
-          aria-hidden="true"
-          className="absolute left-[19px] top-5 h-[calc(100%-2.5rem)] w-px bg-line md:hidden"
-        />
-        {/* Desktop horizontal connector line — sits at the top behind step numbers */}
-        <span
-          aria-hidden="true"
-          className="absolute left-5 right-5 top-5 hidden h-px bg-line lg:block"
-        />
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {learning.map((s, i) => (
-          <li key={s.title} className="relative flex gap-4 md:flex-col md:gap-0">
-            <span
-              className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-lg border bg-bg font-mono text-sm ${s.current ? "border-accent text-accent ring-4 ring-accent/15" : "border-line text-muted"}`}
-            >
-              {i + 1}
-            </span>
-            <div className="min-w-0 md:mt-4">
-              <h3 className="font-semibold leading-snug">{s.title}</h3>
-              {s.current && (
-                <p className="font-mono text-xs text-accent">Current stage</p>
-              )}
-              <p className="mt-1 text-sm text-muted leading-snug">{s.note}</p>
+          <li
+            key={s.title}
+            className={`relative flex flex-col justify-between rounded-2xl border p-5 backdrop-blur-md transition-colors ${
+              s.current
+                ? "border-accent bg-surface/90 shadow-lg shadow-emerald-500/10"
+                : "border-line bg-surface/80 hover:border-accent/50"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`grid h-9 w-9 place-items-center rounded-lg border font-mono text-xs font-semibold ${
+                    s.current
+                      ? "border-accent bg-accent/15 text-accent"
+                      : "border-line bg-bg/70 text-muted"
+                  }`}
+                >
+                  0{i + 1}
+                </span>
+                {s.current && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                    Current focus
+                  </span>
+                )}
+              </div>
+              <h3 className="mt-4 text-lg font-semibold leading-snug text-fg">
+                {s.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                {s.note}
+              </p>
             </div>
           </li>
         ))}

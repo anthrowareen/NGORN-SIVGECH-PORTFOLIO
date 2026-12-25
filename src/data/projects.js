@@ -4,23 +4,28 @@
 
 export const projects = [
   // {
-  //   id: "unique-id", title: "KEI Computer Store", description: "Short description",
-  //   longDescription: "", category: "Backend", technologies: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
-  //   image: "", github: "https://github.com/...", demo: "",
-  //   featured: true, problem: "", solution: "", features: [], lessons: [], challenges: [],
+  //   id: "unique-id", title: "Project Name", tagline: "Optional short badge",
+  //   accent: "#2563eb", accentSecondary: "#06b6d4", // optional (auto-assigned if omitted)
+  //   description: "Short description", longDescription: "", category: "Web",
+  //   technologies: ["React", "TypeScript", "Tailwind CSS"],
+  //   image: "/projects/example.png", github: "https://github.com/...", demo: "https://...",
+  //   featured: false, problem: "", solution: "", features: [], lessons: [], challenges: [],
   // },
 
   {
     id: "kei-computer-store",
     title: "KEI Computer Store",
+    tagline: "Client E-Commerce Showcase",
+    accent: "#2563eb",
+    accentSecondary: "#06b6d4",
     description:
       "A computer store product showcase website built to help customers explore available products before visiting the physical store.",
     longDescription:
       "A client project designed for a computer store to showcase its products online. Customers can browse computer products, view product information, and check details such as price, brand, condition, and availability. The project also includes an admin interface for managing products.",
     category: "Web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-    image: "projects/kei.png",
-    github: "https://github.com/anthrowareen?tab=repositories",
+    image: "/projects/kei.png",
+    github: "https://github.com/anthrowareen/KEI-Computer-Store",
     demo: "https://kei-computer-store.vercel.app/",
     featured: true,
     problem:
@@ -38,16 +43,56 @@ export const projects = [
   },
 
   {
+    id: "finora",
+    title: "Finora",
+    tagline: "Full-Stack Dual-Currency Finance",
+    accent: "#059669",
+    accentSecondary: "#f59e0b",
+    description:
+      "A full-stack personal finance web app for tracking income and expenses in both US dollars and Cambodian riel.",
+    longDescription:
+      "A personal finance application built for managing everyday income and expenses across US dollars (USD) and Cambodian riel (KHR). Each user account has isolated transaction history, per-currency balances, daily spending totals in Phnom Penh time, and persistent server-side sessions backed by PostgreSQL.",
+    category: "Web",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+    ],
+    image: "/projects/finora.png",
+    github: "https://github.com/anthrowareen/Financial",
+    demo: "https://finora-app-sage.vercel.app/",
+    featured: true,
+    problem:
+      "Managing everyday personal finances in Cambodia often involves both US dollars and Cambodian riel, making it difficult to keep separate balances and daily spending organized in one place.",
+    solution:
+      "Built a full-stack web application using React, TypeScript, Express, Prisma, and PostgreSQL that tracks USD and KHR independently with exact decimal storage, transaction filtering, and secure session-based authentication.",
+    features: [
+      "Dual-currency tracking for US dollars (USD) and Cambodian riel (KHR)",
+      "Dashboard showing per-currency balances, income, expenses, today's spending, and recent transactions",
+      "Add, edit, and delete income and expense entries with categories, dates, and optional notes",
+      "Transaction history filtering by type, currency, and date range",
+      "User authentication with Argon2 password hashing and persistent 7-day server sessions",
+      "Automated API and end-to-end tests using Vitest, Supertest, and Playwright",
+    ],
+  },
+
+  {
     id: "selfie-booth",
     title: "Selfie Booth",
+    tagline: "Interactive Camera Studio",
+    accent: "#f43f5e",
+    accentSecondary: "#fb923c",
     description:
       "An interactive browser-based photo booth that lets users capture photos, apply filters, add stickers, and create photo strips.",
     longDescription:
       "A web-based photo booth application designed to provide an interactive photography experience directly in the browser. Users can access their camera, customize photos with filters and stickers, create photo-strip layouts, and keep their photos in a local gallery.",
     category: "Web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js"],
-    image: "projects/selfiebooth.png",
-    github: "https://github.com/anthrowareen?tab=repositories",
+    image: "/projects/selfiebooth.png",
+    github: "https://github.com/anthrowareen/Selfie-Booth",
     demo: "https://selfie-booth-delta.vercel.app/",
     featured: false,
     problem:
@@ -61,17 +106,6 @@ export const projects = [
       "Photo-strip layouts",
       "Local photo gallery",
     ],
-  },
-
-  {
-    id: "personal-portfolio",
-    title: "Personal Portfolio Website",
-    description:
-      "A responsive personal portfolio website showcasing my skills, projects, education, and journey as a Computer Science student.",
-    longDescription:
-      "Designed and developed a personal portfolio website to present my technical skills, completed projects, and academic background. The website provides a responsive experience across desktop and mobile devices, with theme switching and interactive sections.",
-    category: "Frontend",
-    status: "Actively Maintained",
     challenges: [
       "Managing browser camera permissions",
       "Handling photo customization",
@@ -80,6 +114,20 @@ export const projects = [
       "Working with browser media APIs",
       "Managing React component state",
     ],
+  },
+
+  {
+    id: "personal-portfolio",
+    title: "Personal Portfolio Website",
+    tagline: "Developer Portfolio & Case Studies",
+    accent: "#10b981",
+    accentSecondary: "#38bdf8",
+    description:
+      "A responsive personal portfolio website showcasing my skills, projects, education, and journey as a Computer Science student.",
+    longDescription:
+      "Designed and developed a personal portfolio website to present my technical skills, completed projects, and academic background. The website provides a responsive experience across desktop and mobile devices, with theme switching and interactive sections.",
+    category: "Frontend",
+    status: "Actively Maintained",
     technologies: [
       "React",
       "JavaScript",
@@ -87,8 +135,8 @@ export const projects = [
       "Tailwind CSS",
       "Lucide React",
     ],
-    image: "projects/portfolio.png",
-    github: "https://github.com/anthrowareen?tab=repositories",
+    image: "/projects/portfolio.png",
+    github: "https://github.com/anthrowareen/NGORN-SIVGECH-PORTFOLIO",
     demo: "https://ngorn-sivgech-portfolio.vercel.app/",
     featured: false,
     problem:

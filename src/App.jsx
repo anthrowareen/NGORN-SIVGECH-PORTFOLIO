@@ -1,4 +1,5 @@
 import useTheme from "./hooks/useTheme";
+import SiteBackground from "./components/layout/SiteBackground";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import BackToTop from "./components/layout/BackToTop";
@@ -15,6 +16,7 @@ export default function App() {
   const [dark, toggleTheme] = useTheme();
   return (
     <>
+      <SiteBackground />
       <Navbar dark={dark} toggleTheme={toggleTheme} />
       <main>
         <Hero /><About /><Skills /><Projects /><Education /><LearningRoadmap /><GitHub /><Contact />
