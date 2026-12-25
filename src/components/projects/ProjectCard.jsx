@@ -104,7 +104,7 @@ export default function ProjectCard({
           </div>
 
           {/* Screenshot */}
-          <div className={`overflow-hidden ${wide ? "aspect-[16/9]" : "aspect-video"}`}>
+          <div className="aspect-video overflow-hidden">
             {imgOk ? (
               <img
                 src={project.image}
@@ -154,12 +154,12 @@ export default function ProjectCard({
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className="inline-flex cursor-pointer items-center gap-1.5 text-left transition-colors duration-200 hover:text-[var(--p-accent)]"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-left transition-colors duration-200 hover:text-(--p-accent)"
           >
             <span>{project.title}</span>
             <ArrowUpRight
               size={19}
-              className="shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--p-accent)]"
+              className="shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--p-accent)"
             />
           </button>
         </h3>
@@ -203,7 +203,7 @@ export default function ProjectCard({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-3 text-xs font-medium text-muted transition-colors hover:border-[var(--p-accent)] hover:text-fg"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-3 text-xs font-medium text-muted transition-colors hover:border-(--p-accent) hover:text-fg"
               >
                 <GithubIcon size={14} />
                 Code
@@ -214,7 +214,7 @@ export default function ProjectCard({
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-3 font-mono text-xs font-medium text-muted transition-colors hover:border-[var(--p-accent)] hover:text-[var(--p-accent)]"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-3 font-mono text-xs font-medium text-muted transition-colors hover:border-(--p-accent) hover:text-(--p-accent)"
           >
             <Layers size={14} />
             Case Study

@@ -98,7 +98,7 @@ export default function Hero() {
             {profile.eyebrow}
           </p>
 
-          <h1 id="hero-title" className="mt-4 break-words text-[1.95rem] font-semibold uppercase leading-[1.04] tracking-tighter min-[380px]:text-[2.35rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem]">
+          <h1 id="hero-title" className="mt-4 wrap-break-word text-[1.95rem] font-semibold uppercase leading-[1.04] tracking-tighter min-[380px]:text-[2.35rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem]">
             Building software.<br /><span className="text-muted">Learning continuously.</span>
           </h1>
 
@@ -122,7 +122,7 @@ export default function Hero() {
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
                   {item.label}
                 </dt>
-                <dd className="mt-1 break-words text-sm font-medium text-fg">
+                <dd className="mt-1 wrap-break-word text-sm font-medium text-fg">
                   {item.value}
                 </dd>
               </div>

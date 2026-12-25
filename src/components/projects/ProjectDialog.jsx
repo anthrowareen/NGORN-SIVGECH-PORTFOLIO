@@ -70,7 +70,7 @@ export default function ProjectDialog({ project, onClose }) {
                 type="button"
                 onClick={() => ref.current?.close()}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 z-20 grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line bg-surface/90 text-fg backdrop-blur-md transition-colors hover:border-[var(--p-accent)]"
+                className="absolute right-4 top-4 z-20 grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line bg-surface/90 text-fg backdrop-blur-md transition-colors hover:border-(--p-accent)"
               >
                 <X size={18} />
               </button>
@@ -81,7 +81,7 @@ export default function ProjectDialog({ project, onClose }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                 </div>
-                <div className="aspect-[16/9] overflow-hidden">
+                <div className="aspect-video overflow-hidden">
                   <img
                     src={p.image}
                     alt={`${p.title} preview`}
@@ -138,7 +138,7 @@ export default function ProjectDialog({ project, onClose }) {
                   type="button"
                   onClick={() => ref.current?.close()}
                   aria-label="Close project details"
-                  className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-line hover:border-[var(--p-accent)]"
+                  className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-line hover:border-(--p-accent)"
                 >
                   <X size={18} />
                 </button>

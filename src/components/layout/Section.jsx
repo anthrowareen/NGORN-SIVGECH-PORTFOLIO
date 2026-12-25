@@ -23,7 +23,7 @@ export default function Section({
             </p>
             <h2
               id={`${id}-title`}
-              className={`mt-3 break-words text-3xl font-semibold uppercase leading-[1.08] tracking-tight sm:text-4xl xl:text-[2.75rem] ${wide ? "max-w-2xl" : ""}`}
+              className={`mt-3 wrap-break-word text-3xl font-semibold uppercase leading-[1.08] tracking-tight sm:text-4xl xl:text-[2.75rem] ${wide ? "max-w-2xl" : ""}`}
             >
               {title}
             </h2>
