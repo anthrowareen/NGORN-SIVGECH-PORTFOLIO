@@ -24,7 +24,6 @@ const FALLBACK_PALETTES = [
 export default function ProjectCard({
   project,
   number,
-  spanClass = "md:col-span-6",
   index = 0,
   onOpen,
 }) {
@@ -37,58 +36,80 @@ export default function ProjectCard({
   const domain = formatDomain(project.demo);
 
   return (
-    <article
+    <div
       style={{
         "--p-accent": accent,
         "--p-accent-2": accentSecondary,
+        "--flash-delay": `${-(index % 4) * 1.8}s`,
         animationDelay: `${Math.min(index, 6) * 70}ms`,
       }}
-      className={`project-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-surface ${spanClass}`}
+      className="project-glass-frame group flex h-full min-w-0 flex-col"
     >
-      {/* Subtle static project accent strip */}
-      <span
-        aria-hidden="true"
-        className="h-0.5 w-full"
-        style={{
-          background:
-            "linear-gradient(90deg, var(--p-accent), var(--p-accent-2))",
-        }}
-      />
-
-      {/* Interactive visual stage with browser frame */}
-      <button
-        type="button"
-        onClick={() => onOpen(project)}
-        aria-label={`Inspect ${project.title} details`}
-        className="project-stage relative block w-full cursor-pointer overflow-hidden border-b border-line p-4 pb-0 text-left sm:p-5 sm:pb-0"
-      >
-        <div className="overflow-hidden rounded-t-xl border border-b-0 border-line/80 bg-surface shadow-md shadow-black/10 transition-transform duration-300 ease-out group-hover:-translate-y-1">
-          {/* Browser chrome bar */}
-          <div className="flex items-center justify-between gap-2 border-b border-line/80 bg-surface px-3 py-2">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-200 group-hover:bg-rose-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-200 group-hover:bg-amber-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-200 group-hover:bg-emerald-400" />
-            </div>
-            {domain && (
-              <span className="max-w-[65%] truncate rounded-md border border-line/70 bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-muted">
-                {domain}
-              </span>
-            )}
+      <article className="project-glass-card flex h-full flex-col p-5 sm:p-6 md:backdrop-blur-sm">
+        {/* Infinite GPU-only flashlight sheen & top-rim glint */}
+        <span aria-hidden="true" className="project-glass-rim-flash z-20" />
+        <span aria-hidden="true" className="project-glass-flash z-20" />
+        {/* Top metadata row */}
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <span
+            className="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-medium"
+            style={{ color: "var(--p-accent)" }}
+          >
             <span
               className="h-2 w-2 rounded-full"
               style={{ backgroundColor: "var(--p-accent)" }}
               aria-hidden="true"
             />
-          </div>
+            {String(number).padStart(2, "0")} · {project.category}
+          </span>
 
-          {/* Screenshot */}
-          <div className="aspect-video overflow-hidden">
+          {domain ? (
+            <span className="min-w-0 truncate rounded-full border border-line/80 bg-surface/55 px-2.5 py-0.5 font-mono text-[11px] text-muted">
+              {domain}
+            </span>
+          ) : (
+            (project.tagline || project.status) && (
+              <span className="min-w-0 truncate rounded-full border border-line/80 bg-surface/55 px-2.5 py-0.5 font-mono text-[11px] text-muted">
+                {project.tagline || project.status}
+              </span>
+            )
+          )}
+        </div>
+
+        {/* Title & concise 2-line pitch at top for immediate reading + symmetric height */}
+        <div className="relative z-10 mt-3.5">
+          <h3 className="text-xl font-semibold tracking-tight sm:text-[1.35rem]">
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-left transition-colors duration-200 hover:text-(--p-accent)"
+            >
+              <span>{project.title}</span>
+              <ArrowUpRight
+                size={18}
+                className="shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--p-accent)"
+              />
+            </button>
+          </h3>
+
+          <p className="mt-1.5 line-clamp-2 min-h-11 text-sm leading-relaxed text-muted">
+            {project.description}
+          </p>
+        </div>
+
+        {/* Recessed glass preview frame */}
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          aria-label={`Inspect ${project.title} details`}
+          className="project-stage relative z-10 mt-4 block w-full cursor-pointer overflow-hidden rounded-xl border border-line/75 p-2.5 text-left"
+        >
+          <div className="aspect-video overflow-hidden rounded-lg border border-line/70 bg-surface shadow-sm">
             {imgOk ? (
               <img
                 src={project.image}
                 alt={`${project.title} screenshot`}
-                loading="lazy"
+                decoding="async"
                 onError={() => setImgOk(false)}
                 className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
@@ -96,110 +117,63 @@ export default function ProjectCard({
               <ProjectPlaceholder />
             )}
           </div>
-        </div>
-      </button>
-
-      {/* Card body */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-xs">
-            <span
-              className="inline-block h-2 w-2 rounded-full"
-              style={{ backgroundColor: "var(--p-accent)" }}
-              aria-hidden="true"
-            />
-            <span style={{ color: "var(--p-accent)" }}>
-              {String(number).padStart(2, "0")} · {project.category}
-            </span>
-          </div>
-
-          {(project.tagline || project.status) && (
-            <span
-              className="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium"
-              style={{
-                color: "var(--p-accent)",
-                backgroundColor:
-                  "color-mix(in srgb, var(--p-accent) 12%, transparent)",
-                border:
-                  "1px solid color-mix(in srgb, var(--p-accent) 28%, transparent)",
-              }}
-            >
-              {project.tagline || project.status}
-            </span>
-          )}
-        </div>
-
-        <h3 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className="inline-flex cursor-pointer items-center gap-1.5 text-left transition-colors duration-200 hover:text-(--p-accent)"
-          >
-            <span>{project.title}</span>
-            <ArrowUpRight
-              size={19}
-              className="shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--p-accent)"
-            />
-          </button>
-        </h3>
-
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
-          {project.description}
-        </p>
+        </button>
 
         {/* Tech stack pills */}
-        <ul className="mt-5 flex flex-wrap gap-1.5">
+        <ul className="relative z-10 mt-4 flex flex-wrap gap-1.5">
           {project.technologies.map((t) => (
             <li
               key={t}
-              className="rounded-md border border-line bg-bg/60 px-2.5 py-1 font-mono text-xs text-muted transition-colors duration-200 group-hover:border-[color-mix(in_srgb,var(--p-accent)_32%,var(--line))]"
+              className="rounded-md border border-line/80 bg-surface/50 px-2.5 py-1 font-mono text-xs text-muted transition-colors duration-200 group-hover:border-[color-mix(in_srgb,var(--p-accent)_32%,var(--line))]"
             >
               {t}
             </li>
           ))}
         </ul>
 
-        {/* Direct action bar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--p-accent), color-mix(in srgb, var(--p-accent) 76%, #09090b))",
-                }}
-              >
-                <ExternalLink size={14} />
-                Live Demo
-              </a>
-            )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-3 text-xs font-medium text-muted transition-colors hover:border-(--p-accent) hover:text-fg"
-              >
-                <GithubIcon size={14} />
-                Code
-              </a>
-            )}
-          </div>
+        {/* Symmetric bottom-pinned action bar */}
+        <div className="relative z-10 mt-auto pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, var(--p-accent), color-mix(in srgb, var(--p-accent) 76%, #09090b))",
+                  }}
+                >
+                  <ExternalLink size={14} />
+                  Live Demo
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line/80 bg-surface/50 px-3 text-xs font-medium text-muted transition-colors hover:border-(--p-accent) hover:text-fg"
+                >
+                  <GithubIcon size={14} />
+                  Code
+                </a>
+              )}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-bg/50 px-3 font-mono text-xs font-medium text-muted transition-colors hover:border-(--p-accent) hover:text-(--p-accent)"
-          >
-            <Layers size={14} />
-            Case Study
-          </button>
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line/80 bg-surface/50 px-3 font-mono text-xs font-medium text-muted transition-colors hover:border-(--p-accent) hover:text-(--p-accent)"
+            >
+              <Layers size={14} />
+              Case Study
+            </button>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }

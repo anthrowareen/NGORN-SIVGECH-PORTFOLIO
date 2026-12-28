@@ -15,7 +15,7 @@ export default function About() {
               alt={`Portrait of ${site.name}`}
               width="112"
               height="140"
-              loading="lazy"
+              decoding="async"
               onError={() => setImgOk(false)}
               className="h-36 w-28 rounded-xl border border-line object-cover shadow-sm"
             />

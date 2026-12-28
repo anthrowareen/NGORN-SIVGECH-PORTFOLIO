@@ -17,30 +17,6 @@ const matches = (p, f) =>
   (f === "Other" && !NAMED.includes(p.category));
 const STEPS = ["Plan", "Build", "Test", "Ship"];
 
-function getBentoSpan(total, index) {
-  if (total === 1) return { spanClass: "md:col-span-12", wide: true };
-  if (total === 2) return { spanClass: "md:col-span-6", wide: false };
-
-  // For any odd count (3, 5, 7, ...), lead with a full-width spotlight card
-  // so every following row forms a complete 12-column bento pair with no orphans.
-  const isOdd = total % 2 === 1;
-  if (isOdd && index === 0) {
-    return { spanClass: "md:col-span-12", wide: true };
-  }
-
-  const pairIndex = isOdd ? index - 1 : index;
-  const row = Math.floor(pairIndex / 2);
-  const posInRow = pairIndex % 2;
-  const isWideSlot = row % 2 === 0 ? posInRow === 0 : posInRow === 1;
-
-  return {
-    spanClass: isWideSlot
-      ? "md:col-span-6 lg:col-span-7"
-      : "md:col-span-6 lg:col-span-5",
-    wide: isWideSlot,
-  };
-}
-
 function EmptyState() {
   return (
     <div className="rounded-lg border border-dashed border-line p-8 md:p-12">
@@ -130,24 +106,16 @@ export default function Projects() {
               Showing {sorted.length} of {projects.length} projects
             </p>
           </div>
-          <div
-            key={filter}
-            className="mt-8 grid gap-6 md:grid-cols-12"
-          >
-            {sorted.map((p, i) => {
-              const { spanClass, wide } = getBentoSpan(sorted.length, i);
-              return (
-                <ProjectCard
-                  key={p.id}
-                  project={p}
-                  number={i + 1}
-                  index={i}
-                  spanClass={spanClass}
-                  wide={wide}
-                  onOpen={setSelected}
-                />
-              );
-            })}
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {sorted.map((p, i) => (
+              <ProjectCard
+                key={p.id}
+                project={p}
+                number={i + 1}
+                index={i}
+                onOpen={setSelected}
+              />
+            ))}
           </div>
         </>
       )}
