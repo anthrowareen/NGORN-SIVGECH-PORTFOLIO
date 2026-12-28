@@ -15,7 +15,7 @@ export default function useReveal() {
           io.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: "0px 0px 180px 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px 100px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

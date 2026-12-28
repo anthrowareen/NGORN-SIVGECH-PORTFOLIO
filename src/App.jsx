@@ -16,9 +16,15 @@ export default function App() {
   const [dark, toggleTheme] = useTheme();
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
+      >
+        Skip to content
+      </a>
       <SiteBackground />
       <Navbar dark={dark} toggleTheme={toggleTheme} />
-      <main>
+      <main id="main-content">
         <Hero /><About /><Skills /><Projects /><Education /><LearningRoadmap /><GitHub /><Contact />
       </main>
       <Footer /><BackToTop />

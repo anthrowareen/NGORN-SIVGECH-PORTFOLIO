@@ -75,7 +75,7 @@ export default function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="min-w-0 lg:col-span-7">
-          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5">
+          <div className="glass-box inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5">
             <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent" aria-hidden="true" />
             <span className="truncate font-mono text-[11px] font-medium tracking-wide text-fg sm:text-xs">
               {profile.availability}
@@ -96,7 +96,7 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#projects" className="btn btn-primary">View Projects<ArrowRight size={16} /></a>
-            <a href={site.cv} download className="btn bg-surface"><Download size={16} />Download CV</a>
+            <a href={site.cv} download className="btn glass-box"><Download size={16} />Download CV</a>
             <a href={site.github} target="_blank" rel="noreferrer" className="btn border-transparent text-muted hover:text-fg"><GithubIcon size={16} />GitHub</a>
           </div>
 
@@ -105,7 +105,7 @@ export default function Hero() {
             {profile.highlights.map((item) => (
               <div
                 key={item.label}
-                className="min-w-0 rounded-xl border border-line bg-surface px-4 py-3"
+                className="glass-box min-w-0 rounded-xl px-4 py-3"
               >
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
                   {item.label}

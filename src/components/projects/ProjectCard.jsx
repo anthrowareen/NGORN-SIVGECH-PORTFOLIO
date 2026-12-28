@@ -45,7 +45,7 @@ export default function ProjectCard({
       }}
       className="project-glass-frame group flex h-full min-w-0 flex-col"
     >
-      <article className="project-glass-card flex h-full flex-col p-5 sm:p-6 md:backdrop-blur-sm">
+      <article className="project-glass-card flex h-full flex-col p-5 sm:p-6">
         {/* Infinite GPU-only flashlight sheen & top-rim glint */}
         <span aria-hidden="true" className="project-glass-rim-flash z-20" />
         <span aria-hidden="true" className="project-glass-flash z-20" />

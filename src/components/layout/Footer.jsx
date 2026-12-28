@@ -1,6 +1,6 @@
 import { site } from "../../data/site";
 import GithubIcon from "./GithubIcon";
-import { ArrowUp, Mail, Send } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, Send } from "lucide-react";
 
 const link = "inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-fg";
 export default function Footer() {
@@ -14,6 +14,9 @@ export default function Footer() {
         </div>
         <ul className="flex flex-wrap gap-x-6">
           <li><a className={link} href={site.github} target="_blank" rel="noreferrer"><GithubIcon size={16} />GitHub</a></li>
+          {site.linkedin && (
+            <li><a className={link} href={site.linkedin} target="_blank" rel="noreferrer"><ArrowUpRight size={16} />LinkedIn</a></li>
+          )}
           <li><a className={link} href={`mailto:${site.email}`}><Mail size={16} />Email</a></li>
           <li><a className={link} href={site.telegram} target="_blank" rel="noreferrer"><Send size={16} />Telegram</a></li>
           <li><a className={link} href="#top"><ArrowUp size={16} />Back to top</a></li>

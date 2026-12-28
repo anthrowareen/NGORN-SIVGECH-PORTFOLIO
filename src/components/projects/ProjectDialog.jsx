@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, ExternalLink, X } from "lucide-react";
+import { CheckCircle2, ExternalLink, Lightbulb, Wrench, X } from "lucide-react";
 import GithubIcon from "../layout/GithubIcon";
 
 function Block({ title, children }) {
@@ -213,6 +213,59 @@ export default function ProjectDialog({ project, onClose }) {
                   ))}
                 </ul>
               </Block>
+            )}
+
+            {/* Challenges & What I Learned */}
+            {(p.challenges?.length > 0 || p.lessons?.length > 0) && (
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {p.challenges?.length > 0 && (
+                  <div className="rounded-xl border border-line bg-bg/50 p-4">
+                    <h3
+                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest"
+                      style={{ color: "var(--p-accent)" }}
+                    >
+                      <Wrench size={13} />
+                      Challenges
+                    </h3>
+                    <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-muted">
+                      {p.challenges.map((item, idx) => (
+                        <li key={`${item}-${idx}`} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: "var(--p-accent)" }}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {p.lessons?.length > 0 && (
+                  <div className="rounded-xl border border-line bg-bg/50 p-4">
+                    <h3
+                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest"
+                      style={{ color: "var(--p-accent)" }}
+                    >
+                      <Lightbulb size={13} />
+                      What I learned
+                    </h3>
+                    <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-muted">
+                      {p.lessons.map((item, idx) => (
+                        <li key={`${item}-${idx}`} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: "var(--p-accent-2)" }}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             )}
 
             {/* Tech stack */}

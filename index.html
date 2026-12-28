@@ -4,14 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ngorn Sivgech | Computer Science Student & Software Developer</title>
-<meta name="description" content="Ngorn Sivgech is a Computer Science student at the Royal University of Phnom Penh focused on full stack web development." />
+<meta name="description" content="Ngorn Sivgech is a Year 3 Computer Science student at the Royal University of Phnom Penh building full-stack web applications with React, TypeScript, Express, and PostgreSQL." />
 <meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#09090b" />
+<link rel="canonical" href="https://ngorn-sivgech-portfolio.vercel.app/" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ngorn Sivgech Portfolio" />
+<meta property="og:url" content="https://ngorn-sivgech-portfolio.vercel.app/" />
 <meta property="og:title" content="Ngorn Sivgech | Computer Science Student & Software Developer" />
-<meta property="og:description" content="Computer Science student at the Royal University of Phnom Penh focused on full stack web development." />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Ngorn Sivgech | Computer Science Student" />
-<meta name="twitter:description" content="Computer Science student focused on full stack web development." />
+<meta property="og:description" content="Year 3 Computer Science student at RUPP building full-stack web applications with React, TypeScript, Node.js, and SQL." />
+<meta property="og:image" content="https://ngorn-sivgech-portfolio.vercel.app/projects/portfolio.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ngorn Sivgech | Computer Science Student & Software Developer" />
+<meta name="twitter:description" content="Year 3 Computer Science student at RUPP focused on full-stack web development." />
+<meta name="twitter:image" content="https://ngorn-sivgech-portfolio.vercel.app/projects/portfolio.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090909'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' text-anchor='middle' fill='%2334d399'%3EN.%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +29,8 @@ try {
     savedTheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches
   );
   document.documentElement.classList.toggle("dark", useDarkTheme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", useDarkTheme ? "#09090b" : "#fafafa");
 } catch {
   document.documentElement.classList.add("dark");
 }

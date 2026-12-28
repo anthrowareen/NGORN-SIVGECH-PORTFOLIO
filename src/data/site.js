@@ -1,10 +1,10 @@
-// Replace YOUR_* values with real ones.
 export const site = {
   name: "NGORN SIVGECH",
   email: "sivgechngorn@gmail.com",
   github: "https://github.com/anthrowareen",
   githubRepos: "https://github.com/anthrowareen?tab=repositories",
   telegram: "https://t.me/NGORN_SIVGECH",
+  linkedin: "", // Add your LinkedIn profile URL here to display it automatically
   location: "Phnom Penh, Cambodia",
   cv: "/NGORN SIVGECH-CV.pdf",
   nav: [

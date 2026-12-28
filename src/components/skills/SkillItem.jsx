@@ -29,7 +29,7 @@ export default function SkillItem({ name, status }) {
   };
 
   return (
-    <li className="group flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-line bg-bg/65 px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent sm:px-4">
+    <li className="group flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-line/75 bg-surface/45 px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent sm:px-4">
       <span className="flex min-w-0 items-center gap-2.5 text-sm font-medium text-fg">
         <span
           aria-hidden="true"

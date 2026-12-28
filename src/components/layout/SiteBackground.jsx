@@ -78,7 +78,7 @@ export default function SiteBackground() {
   return (
     <div
       aria-hidden="true"
-      className="site-bg-root pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="site-bg-root pointer-events-none fixed inset-x-0 top-0 -z-10 overflow-hidden"
     >
       {/* Gently drifting soft radial aurora glows (pure translate3d, no blur filter) */}
       <div className="site-aurora-1 absolute -left-32 -top-32 h-152 w-152 rounded-full" />

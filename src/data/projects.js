@@ -40,6 +40,14 @@ export const projects = [
       "Product image management",
       "Responsive layout for mobile and desktop",
     ],
+    challenges: [
+      "Structuring product filters and specs cleanly across varied hardware categories",
+      "Handling product image uploads and catalog updates reliably in the admin view",
+    ],
+    lessons: [
+      "Integrating Supabase storage and database queries with a typed React frontend",
+      "Designing practical UI flows around real store inventory needs",
+    ],
   },
 
   {
@@ -76,6 +84,14 @@ export const projects = [
       "Transaction history filtering by type, currency, and date range",
       "User authentication with Argon2 password hashing and persistent 7-day server sessions",
       "Automated API and end-to-end tests using Vitest, Supertest, and Playwright",
+    ],
+    challenges: [
+      "Keeping USD and KHR totals exact without floating-point rounding bugs",
+      "Enforcing strict per-account session isolation and Phnom Penh daily cutoffs",
+    ],
+    lessons: [
+      "Storing monetary values as PostgreSQL decimal(18,2) and validating inputs with Zod",
+      "Building full API and browser regression coverage with Supertest and Playwright",
     ],
   },
 
@@ -150,6 +166,14 @@ export const projects = [
       "Skills and education sections",
       "Contact form",
       "Mobile-friendly navigation",
+    ],
+    challenges: [
+      "Balancing rich glass visual effects with smooth 60fps scrolling on mobile phones",
+      "Maintaining clear readability and contrast across both light and dark themes",
+    ],
+    lessons: [
+      "Using GPU-composited transforms instead of per-frame CSS repaints and heavy blurs",
+      "Structuring portfolio content cleanly through modular data files",
     ],
   },
 ];

@@ -1,25 +1,26 @@
 import { useState } from "react";
-import { Check, Copy, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Loader2, Mail, MapPin, Send } from "lucide-react";
 import Section from "../layout/Section";
 import GithubIcon from "../layout/GithubIcon";
 import { site } from "../../data/site";
 
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const validate = (v) => ({
   ...(v.name.trim() ? {} : { name: "Please enter your name." }),
   ...(EMAIL_RE.test(v.email) ? {} : { email: "Please enter a valid email address." }),
   ...(v.message.trim().length >= 10 ? {} : { message: "Message should be at least 10 characters." }),
 });
-const fieldCls = "mt-2 w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-sm outline-none transition-colors focus:border-accent";
-const infoRow = "flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line bg-bg/60 px-4 py-2.5 text-sm text-fg/90 transition-colors hover:border-accent";
+const fieldCls = "mt-2 w-full rounded-xl border border-line/80 bg-surface/45 px-4 py-3 text-sm outline-none transition-colors focus:border-accent";
+const infoRow = "flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line/75 bg-surface/45 px-4 py-2.5 text-sm text-fg/90 transition-colors hover:border-accent";
 
-function Field({ k, label, type = "text", area, value, error, onChange }) {
+function Field({ k, label, type = "text", area, value, error, disabled, onChange }) {
   const Tag = area ? "textarea" : "input";
   return (
     <div>
       <label htmlFor={`c-${k}`} className="text-sm font-medium text-fg">{label}</label>
       <Tag id={`c-${k}`} name={k} type={area ? undefined : type} rows={area ? 5 : undefined} value={value} onChange={onChange}
-        autoComplete={k === "name" || k === "email" ? k : undefined} required
+        autoComplete={k === "name" || k === "email" ? k : undefined} required disabled={disabled}
         aria-invalid={Boolean(error)} aria-describedby={error ? `c-${k}-err` : undefined} className={fieldCls} />
       {error && <p id={`c-${k}-err`} role="alert" className="mt-1.5 text-xs text-red-500">{error}</p>}
     </div>
@@ -29,19 +30,21 @@ function Field({ k, label, type = "text", area, value, error, onChange }) {
 export default function Contact() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | mailto | error
   const [copied, setCopied] = useState(false);
 
   const bind = (k) => ({
     k,
     value: values[k],
     error: errors[k],
+    disabled: status === "sending",
     onChange: (e) => {
       const nextValues = { ...values, [k]: e.target.value };
       setValues(nextValues);
       setErrors((current) =>
         Object.keys(current).length ? validate(nextValues) : current,
       );
+      if (status === "sent" || status === "error") setStatus("idle");
     },
   });
 
@@ -55,21 +58,49 @@ export default function Contact() {
     }
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const errs = validate(values);
     setErrors(errs);
     if (Object.keys(errs).length) return;
+
+    if (WEB3FORMS_KEY) {
+      setStatus("sending");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Portfolio message from ${values.name}`,
+            from_name: values.name,
+            email: values.email,
+            message: values.message,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          setStatus("sent");
+          setValues({ name: "", email: "", message: "" });
+          return;
+        }
+        setStatus("error");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
+
     const body = `${values.message}\n\n— ${values.name} (${values.email})`;
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Message from ${values.name}`)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
-    setSent(true);
+    setStatus("mailto");
   };
 
   return (
     <Section id="contact" index="07" label="CONTACT" title="Let's build something." wide>
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-5 sm:p-7">
+        <div className="glass-box flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-7">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-accent">
               Direct channels
@@ -111,6 +142,17 @@ export default function Contact() {
                   <span className="font-mono text-xs text-muted">@NGORN_SIVGECH</span>
                 </a>
               </li>
+              {site.linkedin && (
+                <li>
+                  <a className={infoRow} href={site.linkedin} target="_blank" rel="noreferrer">
+                    <span className="inline-flex items-center gap-3">
+                      <ArrowUpRight size={17} className="text-accent" />
+                      <span>LinkedIn</span>
+                    </span>
+                    <span className="font-mono text-xs text-muted">Profile</span>
+                  </a>
+                </li>
+              )}
               <li className={infoRow}>
                 <span className="inline-flex items-center gap-3">
                   <MapPin size={17} className="text-accent" />
@@ -122,23 +164,44 @@ export default function Contact() {
           </div>
         </div>
 
-        <form onSubmit={submit} noValidate className="min-w-0 space-y-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
+        <form onSubmit={submit} noValidate className="glass-box min-w-0 space-y-4 rounded-2xl p-5 sm:p-7">
           <p className="font-mono text-xs uppercase tracking-wider text-accent">
             Send a message
           </p>
           <Field label="Name" {...bind("name")} />
           <Field label="Email" type="email" {...bind("email")} />
           <Field label="Message" area {...bind("message")} />
-          <button type="submit" className="btn btn-primary w-full sm:w-auto">
-            Send Message
-            <Send size={16} />
+          <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full sm:w-auto disabled:opacity-60">
+            {status === "sending" ? (
+              <>
+                Sending...
+                <Loader2 size={16} className="animate-spin" />
+              </>
+            ) : (
+              <>
+                Send Message
+                <Send size={16} />
+              </>
+            )}
           </button>
           <p className="text-xs text-muted">
-            Opens your email app with the message pre-filled; nothing is stored on a server.
+            {WEB3FORMS_KEY
+              ? "Your message is delivered directly to my inbox."
+              : "Opens your email app with the message pre-filled; nothing is stored on a server."}
           </p>
-          {sent && (
+          {status === "sent" && (
+            <p role="status" className="text-sm font-medium text-accent">
+              Thanks for reaching out — your message has been sent!
+            </p>
+          )}
+          {status === "mailto" && (
             <p role="status" className="text-sm font-medium text-accent">
               Your email app should now be open. Press send there to deliver the message.
+            </p>
+          )}
+          {status === "error" && (
+            <p role="alert" className="text-sm text-red-500">
+              Could not send right now. Please email me directly at {site.email}.
             </p>
           )}
         </form>
