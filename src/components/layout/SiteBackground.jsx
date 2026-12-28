@@ -66,9 +66,9 @@ export default function SiteBackground() {
       {/* Architectural 64px grid */}
       <div className="site-grid absolute inset-0" />
 
-      {/* Cursor-reactive grid intersection lights + halo */}
+      {/* Cursor-reactive grid intersection lights + halo
       <div className="site-grid-highlight absolute inset-0" />
-      <div className="site-cursor-glow absolute inset-0" />
+      <div className="site-cursor-glow absolute inset-0" /> */}
 
       {/* Infinite running light beams aligned to 64px grid lines */}
       {HORIZONTAL_BEAMS.map((b, i) => (
