@@ -13,7 +13,7 @@ export default function GitHub() {
       label="GITHUB"
       title="Code lives on GitHub."
     >
-      <div className="rounded-2xl border border-line bg-surface/95 p-6 sm:p-8 md:bg-surface/80 md:backdrop-blur-md">
+      <div className="glass-box rounded-2xl p-6 sm:p-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-3 py-1 font-mono text-xs text-accent">
           <GithubIcon size={14} />
           <span>{handle}</span>

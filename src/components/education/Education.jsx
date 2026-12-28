@@ -13,7 +13,7 @@ export default function Education() {
                 e.current ? "bg-accent ring-4 ring-accent/20" : "bg-muted"
               }`}
             />
-            <div className="rounded-2xl border border-line bg-surface/95 p-5 sm:p-6 md:bg-surface/80 md:backdrop-blur-md">
+            <div className={`glass-box rounded-2xl p-5 sm:p-6 ${e.current ? "glass-box-accent" : ""}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-mono text-xs font-medium text-accent">
                   {e.period || e.year}

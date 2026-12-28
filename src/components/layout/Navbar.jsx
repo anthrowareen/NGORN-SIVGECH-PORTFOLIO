@@ -28,8 +28,8 @@ export default function Navbar({ dark, toggleTheme }) {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${scrolled || open ? "border-line bg-bg/95 md:bg-bg/80 md:backdrop-blur-md" : "border-transparent"}`}>
-      <nav aria-label="Primary" className={`mx-auto flex max-w-6xl items-center justify-between px-5 max-[320px]:px-3 transition-all duration-300 md:px-8 ${scrolled ? "h-14" : "h-16"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? "border-line bg-bg/95 md:bg-bg/80 md:backdrop-blur-md" : "border-transparent"}`}>
+      <nav aria-label="Primary" className={`mx-auto flex max-w-6xl items-center justify-between px-5 max-[320px]:px-3 md:px-8 md:transition-[height] md:duration-300 h-14 ${scrolled ? "md:h-14" : "md:h-16"}`}>
         <a href="#top" className="whitespace-nowrap font-mono text-lg font-bold tracking-tight max-[320px]:text-sm">NGORN SIVGECH<span className="text-accent">.</span></a>
         <ul className="hidden items-center gap-1 lg:flex">
           {site.nav.map((n) => (

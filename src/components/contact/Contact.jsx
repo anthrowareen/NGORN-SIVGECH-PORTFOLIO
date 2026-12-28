@@ -10,8 +10,8 @@ const validate = (v) => ({
   ...(EMAIL_RE.test(v.email) ? {} : { email: "Please enter a valid email address." }),
   ...(v.message.trim().length >= 10 ? {} : { message: "Message should be at least 10 characters." }),
 });
-const fieldCls = "mt-2 w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-sm outline-none transition-colors focus:border-accent";
-const infoRow = "flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line bg-bg/60 px-4 py-2.5 text-sm text-fg/90 transition-colors hover:border-accent";
+const fieldCls = "mt-2 w-full rounded-xl border border-line/80 bg-surface/45 px-4 py-3 text-sm outline-none transition-colors focus:border-accent";
+const infoRow = "flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line/75 bg-surface/45 px-4 py-2.5 text-sm text-fg/90 transition-colors hover:border-accent";
 
 function Field({ k, label, type = "text", area, value, error, onChange }) {
   const Tag = area ? "textarea" : "input";
@@ -69,7 +69,7 @@ export default function Contact() {
   return (
     <Section id="contact" index="07" label="CONTACT" title="Let's build something." wide>
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface/95 p-5 sm:p-7 md:bg-surface/80 md:backdrop-blur-md">
+        <div className="glass-box flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-7">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-accent">
               Direct channels
@@ -122,7 +122,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <form onSubmit={submit} noValidate className="min-w-0 space-y-4 rounded-2xl border border-line bg-surface/95 p-5 sm:p-7 md:bg-surface/80 md:backdrop-blur-md">
+        <form onSubmit={submit} noValidate className="glass-box min-w-0 space-y-4 rounded-2xl p-5 sm:p-7">
           <p className="font-mono text-xs uppercase tracking-wider text-accent">
             Send a message
           </p>
