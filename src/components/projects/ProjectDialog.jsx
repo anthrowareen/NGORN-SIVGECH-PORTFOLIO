@@ -70,7 +70,7 @@ export default function ProjectDialog({ project, onClose }) {
                 type="button"
                 onClick={() => ref.current?.close()}
                 aria-label="Close project details"
-                className="absolute right-4 top-4 z-20 grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line bg-surface/90 text-fg backdrop-blur-md transition-colors hover:border-(--p-accent)"
+                className="absolute right-4 top-4 z-20 grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line bg-surface/95 text-fg transition-colors hover:border-(--p-accent)"
               >
                 <X size={18} />
               </button>

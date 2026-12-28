@@ -69,7 +69,7 @@ export default function Contact() {
   return (
     <Section id="contact" index="07" label="CONTACT" title="Let's build something." wide>
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface/95 p-5 sm:p-7 md:bg-surface/80 md:backdrop-blur-md">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-5 sm:p-7">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-accent">
               Direct channels
@@ -122,7 +122,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <form onSubmit={submit} noValidate className="min-w-0 space-y-4 rounded-2xl border border-line bg-surface/95 p-5 sm:p-7 md:bg-surface/80 md:backdrop-blur-md">
+        <form onSubmit={submit} noValidate className="min-w-0 space-y-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
           <p className="font-mono text-xs uppercase tracking-wider text-accent">
             Send a message
           </p>

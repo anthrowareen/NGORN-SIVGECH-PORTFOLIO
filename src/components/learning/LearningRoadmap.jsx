@@ -14,10 +14,10 @@ export default function LearningRoadmap() {
         {learning.map((s, i) => (
           <li
             key={s.title}
-            className={`relative flex flex-col justify-between rounded-2xl border p-5 transition-colors md:backdrop-blur-md ${
+            className={`relative flex flex-col justify-between rounded-2xl border p-5 transition-colors ${
               s.current
-                ? "border-accent bg-surface/95 shadow-lg shadow-emerald-500/10 md:bg-surface/90"
-                : "border-line bg-surface/95 hover:border-accent/50 md:bg-surface/80"
+                ? "border-accent bg-surface shadow-lg shadow-emerald-500/10"
+                : "border-line bg-surface hover:border-accent/50"
             }`}
           >
             <div>

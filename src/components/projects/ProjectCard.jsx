@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
 import GithubIcon from "../layout/GithubIcon";
 import ProjectPlaceholder from "./ProjectPlaceholder";
@@ -25,21 +25,10 @@ export default function ProjectCard({
   project,
   number,
   spanClass = "md:col-span-6",
-  wide = false,
   index = 0,
   onOpen,
 }) {
   const [imgOk, setImgOk] = useState(Boolean(project.image));
-  const cardRef = useRef(null);
-
-  const handleMouseMove = (e) => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
 
   const [fallbackPrimary, fallbackSecondary] =
     FALLBACK_PALETTES[index % FALLBACK_PALETTES.length];
@@ -49,26 +38,21 @@ export default function ProjectCard({
 
   return (
     <article
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
       style={{
         "--p-accent": accent,
         "--p-accent-2": accentSecondary,
-        "--beam-delay": `${-(index % 4) * 1.25}s`,
-        animationDelay: `${Math.min(index, 6) * 85}ms`,
+        animationDelay: `${Math.min(index, 6) * 70}ms`,
       }}
       className={`project-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-surface ${spanClass}`}
     >
-      {/* Infinite running light beam around card border */}
+      {/* Subtle static project accent strip */}
       <span
         aria-hidden="true"
-        className="project-border-beam pointer-events-none z-20"
-      />
-
-      {/* Pointer-following radial spotlight */}
-      <div
-        aria-hidden="true"
-        className="project-spotlight pointer-events-none absolute inset-0 z-0"
+        className="h-0.5 w-full"
+        style={{
+          background:
+            "linear-gradient(90deg, var(--p-accent), var(--p-accent-2))",
+        }}
       />
 
       {/* Interactive visual stage with browser frame */}
@@ -76,20 +60,15 @@ export default function ProjectCard({
         type="button"
         onClick={() => onOpen(project)}
         aria-label={`Inspect ${project.title} details`}
-        className="project-stage relative z-10 block w-full cursor-pointer overflow-hidden border-b border-line p-4 pb-0 text-left sm:p-5 sm:pb-0"
+        className="project-stage relative block w-full cursor-pointer overflow-hidden border-b border-line p-4 pb-0 text-left sm:p-5 sm:pb-0"
       >
-        <div
-          aria-hidden="true"
-          className="project-sheen pointer-events-none absolute inset-y-0 left-0 z-20 w-1/3"
-        />
-
-        <div className="overflow-hidden rounded-t-xl border border-b-0 border-line/80 bg-surface shadow-lg shadow-black/15 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+        <div className="overflow-hidden rounded-t-xl border border-b-0 border-line/80 bg-surface shadow-md shadow-black/10 transition-transform duration-300 ease-out group-hover:-translate-y-1">
           {/* Browser chrome bar */}
-          <div className="flex items-center justify-between gap-2 border-b border-line/80 bg-surface/95 px-3 py-2">
+          <div className="flex items-center justify-between gap-2 border-b border-line/80 bg-surface px-3 py-2">
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-300 group-hover:bg-rose-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-300 group-hover:bg-amber-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-300 group-hover:bg-emerald-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-200 group-hover:bg-rose-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-200 group-hover:bg-amber-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line transition-colors duration-200 group-hover:bg-emerald-400" />
             </div>
             {domain && (
               <span className="max-w-[65%] truncate rounded-md border border-line/70 bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-muted">
@@ -97,7 +76,7 @@ export default function ProjectCard({
               </span>
             )}
             <span
-              className="h-2 w-2 rounded-full transition-transform duration-300 group-hover:scale-125"
+              className="h-2 w-2 rounded-full"
               style={{ backgroundColor: "var(--p-accent)" }}
               aria-hidden="true"
             />
@@ -111,7 +90,7 @@ export default function ProjectCard({
                 alt={`${project.title} screenshot`}
                 loading="lazy"
                 onError={() => setImgOk(false)}
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             ) : (
               <ProjectPlaceholder />
@@ -121,7 +100,7 @@ export default function ProjectCard({
       </button>
 
       {/* Card body */}
-      <div className="relative z-10 flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-mono text-xs">
             <span
@@ -159,7 +138,7 @@ export default function ProjectCard({
             <span>{project.title}</span>
             <ArrowUpRight
               size={19}
-              className="shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--p-accent)"
+              className="shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--p-accent)"
             />
           </button>
         </h3>
